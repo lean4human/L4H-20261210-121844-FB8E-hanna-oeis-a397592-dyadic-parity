@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ and let $A_{\\mathbb{Q}}$ be its coefficientwise image in $\\mathbb{Q}[[x]]$.",
+      "id": "integer-series-cast",
+      "lean_fragment": "def a397592Source (A : PowerSeries Int) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    ∀ m : Nat, 0 < m →\n      (Finset.range m).sum (fun j => PowerSeries.coeff j\n        ((PowerSeries.rescale ((m : Rat)⁻¹)\n          (A.map (Int.castRingHom Rat))) ^ m)) = (2 : Rat) ^ (m - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defining conditions of OEIS A397592 are $a(0)=1$",
+      "id": "constant-term",
+      "lean_fragment": "PowerSeries.constantCoeff A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $m$,\n$$\n\\sum_{j=0}^{m-1}[x^j]\\bigl(A_{\\mathbb{Q}}(x/m)^m\\bigr)=2^{m-1}.\n$$",
+      "id": "positive-rows",
+      "lean_fragment": "∀ m : Nat, 0 < m →\n      (Finset.range m).sum (fun j => PowerSeries.coeff j\n        ((PowerSeries.rescale ((m : Rat)⁻¹)\n          (A.map (Int.castRingHom Rat))) ^ m)) = (2 : Rat) ^ (m - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$[x^j]$ extracts the ordinary coefficient of degree $j$. Rescaling and the ordinary $m$-th power are taken in $\\mathbb{Q}[[x]]$.",
+      "id": "ordinary-coefficients",
+      "lean_fragment": "(Finset.range m).sum (fun j => PowerSeries.coeff j\n        ((PowerSeries.rescale ((m : Rat)⁻¹)\n          (A.map (Int.castRingHom Rat))) ^ m)) = (2 : Rat) ^ (m - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that these conditions determine a unique integer series $A$",
+      "id": "integer-existence-uniqueness",
+      "lean_fragment": "(∃! A : PowerSeries Int, a397592Source A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove Hanna’s conjecture that for every integer index $n>3$,\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\n\\exists\\, k\\in\\mathbb{N},\\quad k>1\\ \\text{and}\\ (n=2^k-1\\ \\text{or}\\ n=2^k+1).\n$$",
+      "id": "dyadic-parity",
+      "lean_fragment": "(∀ A : PowerSeries Int, a397592Source A → ∀ n : Nat, 3 < n →\n    (Odd (PowerSeries.coeff n A) ↔\n      ∃ k : Nat, 1 < k ∧ (n = 2 ^ k - 1 ∨ n = 2 ^ k + 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-283dc5ae48c68ba77788e2877704279135f98d01",
+  "reading": {
+    "en": {
+      "contribution": "The fixed target requires existence and uniqueness of the integer source series and the full two-way classification of its odd coefficients.",
+      "credit": "Paul D. Hanna posed the OEIS parity conjecture in 2026. TrureTuring supplies a separately credited formal solution of both frozen conjuncts.",
+      "motivation": "Hanna asks for the exact odd support above degree three of an integer series specified by all positive coefficient-sum rows.",
+      "statement": "Write $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ and let $A_{\\mathbb{Q}}$ be its coefficientwise image in $\\mathbb{Q}[[x]]$. The defining conditions of OEIS A397592 are $a(0)=1$ and, for every positive integer $m$,\n$$\n\\sum_{j=0}^{m-1}[x^j]\\bigl(A_{\\mathbb{Q}}(x/m)^m\\bigr)=2^{m-1}.\n$$\n\nShow that these conditions determine a unique integer series $A$, and prove Hanna’s conjecture that for every integer index $n>3$,\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\n\\exists\\, k\\in\\mathbb{N},\\quad k>1\\ \\text{and}\\ (n=2^k-1\\ \\text{or}\\ n=2^k+1).\n$$",
+      "title": "Hanna’s dyadic parity conjecture for OEIS A397592"
+    },
+    "zh": {
+      "contribution": "冻结目标要求证明整数系数级数的存在唯一性，以及奇系数下标与二的幂的相邻下标之间的双向刻画。",
+      "credit": "Paul D. Hanna 于 2026 年在 OEIS 提出奇偶性猜想。TrureTuring 的固定形式化声明覆盖冻结目标的两个合取项。",
+      "motivation": "Hanna 的猜想要求刻画由所有正整数行的系数和方程所定义的整数级数中次数大于三的奇系数下标。",
+      "statement": "记 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$，令 $A_{\\mathbb{Q}}$ 为将 $A$ 的各系数嵌入有理数后得到的形式幂级数。OEIS A397592 的定义条件是 $a(0)=1$，且对每个正整数 $m$，\n$$\n\\sum_{j=0}^{m-1}[x^j]\\bigl(A_{\\mathbb{Q}}(x/m)^m\\bigr)=2^{m-1}.\n$$\n\n证明这些条件唯一确定一个整数系数形式幂级数 $A$，并证明 Hanna 的猜想。对每个整数下标 $n>3$，\n$$\na(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad\n\\exists\\, k\\in\\mathbb{N},\\quad k>1\\ \\text{且}\\ (n=2^k-1\\ \\text{或}\\ n=2^k+1).\n$$",
+      "title": "Hanna 的 OEIS A397592 奇偶性猜想（2 的幂的相邻下标）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121844-FB8E-hanna-oeis-a397592-dyadic-parity",
+  "review_scope": {
+    "boundary_cases": "The m=1 row includes degree zero and has right side one. Only n≥4 is tested for oddness. The k=2 minus case gives n=3 and lies outside the tested domain.",
+    "correspondence": {
+      "conclusion": "The frozen target requires a unique integer source and states that a coefficient above degree three is odd exactly when its index is one of the two dyadic neighbors for a natural exponent k>1.",
+      "correspondence": "The frozen English manuscript, both accepted locale statements and the Lean target encode the same positive-row condition and both proof obligations.",
+      "definitions": "The integer coefficients are mapped to rationals before rescaling by 1/m and taking the ordinary m-th power. Coefficients are extracted by degree.",
+      "hypotheses": "A source satisfies constant coefficient one and the coefficient-sum equality at every positive m. The parity assertion takes each such source and each index n>3.",
+      "reviewer": "site-review-fjaUejYLu9hURWD9oC56sM02A054CZNxLYWjRsROk9g",
+      "scope": "The submission concerns A397592 with row base two. Hanna is credited for the parity conjecture, and integer well-posedness is an explicit obligation of the frozen formal target.",
+      "source_statement": "A397592 NAME and FORMULA (1) define the series and its positive rows. The sole COMMENTS item asks for the dyadic-neighbor parity equivalence."
+    },
+    "dependencies": "The target uses Mathlib formal power series, finite sums, integer oddness and natural powers. The separately credited upstream result has a fixed TrureTuring revision.",
+    "domains": "The source series has integer coefficients. Rescaling and the coefficient sum are rational. The degree, row index, and dyadic exponent are natural numbers.",
+    "nonvacuity": "The unique-existence conjunct establishes that the source predicate has a witness, and the parity range includes every n≥4 for that series.",
+    "preparer": "site-publication-283dc5ae48c68ba77788e2877704279135f98d01",
+    "reviewer": "site-review-fjaUejYLu9hURWD9oC56sM02A054CZNxLYWjRsROk9g",
+    "source_sha256": "e24f5cb578aa589384e27dd90ae999d0e25b0ea264925ea48c2e73063c558b95",
+    "target_digest": "a8238ce95a078aa579cb1e7224c231d11b36766aeef018e3743ac3aa5c60cb09"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A397592, sole COMMENTS item. The defining series and its indexing are in NAME, OFFSET, FORMULA (1), and EXAMPLE.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A397592. At commit 1161e97e2525bf5f234321685d4420c8c52f30a4, TrureTuring’s D5.S1.Recurrence.LinearRows.DoubledLinearExponentDyadicSupport.result proves both existence and uniqueness of the integer source and the parity equivalence for every source solution.",
+    "revision": "283dc5ae48c68ba77788e2877704279135f98d01",
+    "sha256": "e24f5cb578aa589384e27dd90ae999d0e25b0ea264925ea48c2e73063c558b95"
+  },
+  "source_digest": "e24f5cb578aa589384e27dd90ae999d0e25b0ea264925ea48c2e73063c558b95",
+  "sources": {
+    "README.md": {
+      "sha256": "e24f5cb578aa589384e27dd90ae999d0e25b0ea264925ea48c2e73063c558b95"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef a397592Source (A : PowerSeries Int) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧\n    ∀ m : Nat, 0 < m →\n      (Finset.range m).sum (fun j => PowerSeries.coeff j\n        ((PowerSeries.rescale ((m : Rat)⁻¹)\n          (A.map (Int.castRingHom Rat))) ^ m)) = (2 : Rat) ^ (m - 1)\n\ndef wishpool_target_prop : Prop :=\n  (∃! A : PowerSeries Int, a397592Source A) ∧\n  (∀ A : PowerSeries Int, a397592Source A → ∀ n : Nat, 3 < n →\n    (Odd (PowerSeries.coeff n A) ↔\n      ∃ k : Nat, 1 < k ∧ (n = 2 ^ k - 1 ∨ n = 2 ^ k + 1)))\n",
+    "state": "preparing",
+    "target_digest": "a8238ce95a078aa579cb1e7224c231d11b36766aeef018e3743ac3aa5c60cb09"
+  },
+  "target_id": "proposition"
+}

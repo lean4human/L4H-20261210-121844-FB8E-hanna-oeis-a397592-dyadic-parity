@@ -24,6 +24,30 @@
           "value": "猜想把一组无穷多条系数和方程所定义的级数中次数严格大于 3 的奇系数全部刻画出来。形式化目标同时确认这些方程唯一确定一个整数系数级数。"
         }
       },
+      "review": {
+        "boundary_cases": "The m=1 row includes degree zero and has right side one. Only n≥4 is tested for oddness. The k=2 minus case gives n=3 and lies outside the tested domain.",
+        "correspondence": {
+          "conclusion": "The frozen target requires a unique integer source and states that a coefficient above degree three is odd exactly when its index is one of the two dyadic neighbors for a natural exponent k>1.",
+          "correspondence": "The frozen English manuscript, both accepted locale statements and the Lean target encode the same positive-row condition and both proof obligations.",
+          "definitions": "The integer coefficients are mapped to rationals before rescaling by 1/m and taking the ordinary m-th power. Coefficients are extracted by degree.",
+          "hypotheses": "A source satisfies constant coefficient one and the coefficient-sum equality at every positive m. The parity assertion takes each such source and each index n>3.",
+          "reviewer": "site-review-fjaUejYLu9hURWD9oC56sM02A054CZNxLYWjRsROk9g",
+          "scope": "The submission concerns A397592 with row base two. Hanna is credited for the parity conjecture, and integer well-posedness is an explicit obligation of the frozen formal target.",
+          "source_statement": "A397592 NAME and FORMULA (1) define the series and its positive rows. The sole COMMENTS item asks for the dyadic-neighbor parity equivalence."
+        },
+        "dependencies": "The target uses Mathlib formal power series, finite sums, integer oddness and natural powers. The separately credited upstream result has a fixed TrureTuring revision.",
+        "domains": "The source series has integer coefficients. Rescaling and the coefficient sum are rational. The degree, row index, and dyadic exponent are natural numbers.",
+        "evidence": {
+          "audit_sha256": "31e99001da68a6bc848004fb8e840e7d4bf470a9a93d2c626079e3c8e7aa40c1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3ff7155c465ad523b42759241979b3829ecd2ded848ff73b66f2c12e52b82c8"
+        },
+        "nonvacuity": "The unique-existence conjunct establishes that the source predicate has a witness, and the parity range includes every n≥4 for that series.",
+        "preparer": "site-publication-283dc5ae48c68ba77788e2877704279135f98d01",
+        "reviewer": "site-review-fjaUejYLu9hURWD9oC56sM02A054CZNxLYWjRsROk9g",
+        "source_sha256": "e24f5cb578aa589384e27dd90ae999d0e25b0ea264925ea48c2e73063c558b95",
+        "target_digest": "a8238ce95a078aa579cb1e7224c231d11b36766aeef018e3743ac3aa5c60cb09"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "283dc5ae48c68ba77788e2877704279135f98d01",
         "sha256": "e24f5cb578aa589384e27dd90ae999d0e25b0ea264925ea48c2e73063c558b95"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8238ce95a078aa579cb1e7224c231d11b36766aeef018e3743ac3aa5c60cb09"
     }
   }
