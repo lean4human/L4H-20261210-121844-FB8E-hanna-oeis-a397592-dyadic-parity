@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A formal power series starts in degree zero, and both the degree-zero coefficient and every higher indexed coefficient are covered by the same coefficient map.",
+      "clause": "integer-series-cast",
+      "conclusion": "The coefficientwise image permits the source expression A(x/m) to be read in the rational series ring while the sequence a(n) remains integer-valued.",
+      "definitions": "PowerSeries Int models the series with coefficients a(n), and A.map (Int.castRingHom Rat) is exactly its coefficientwise image in the rational series ring.",
+      "dependencies": "The correspondence uses the standard integer-to-rational ring homomorphism and the Mathlib formal power series coefficient and map operations.",
+      "hypotheses": "Integer coefficients are built into the required object. The map to rationals imposes no additional divisibility or analytic assumption.",
+      "nonvacuity": "The integer series type contains the constant series one. The separate existence conjunct establishes that some series satisfies the full defining conditions.",
+      "quantifiers": "The predicate takes a parameter A ranging over all integer formal power series, and the final claim quantifies over that same domain.",
+      "scope_and_credit": "Hanna’s NAME, OFFSET and FORMULA determine the series convention. The coefficientwise map is the precise rational interpretation supplied by the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset zero and the EXAMPLE expansion fix the initial term. The m=1 source row also yields that constant term after the coefficientwise map.",
+      "clause": "constant-term",
+      "conclusion": "The first conjunct of a397592Source requires the constant coefficient to equal one, exactly as stated in the manuscript.",
+      "definitions": "PowerSeries.constantCoeff A is the degree-zero integer coefficient a(0) of the series in the manuscript.",
+      "dependencies": "This condition uses the constant-coefficient operation on integer formal series and does not need any analytic evaluation at a nonzero point.",
+      "hypotheses": "The normalization is a conjunct of the source predicate alongside the positive-row equations, so both conditions are required.",
+      "nonvacuity": "The normalization itself is met by the constant series one. Compatibility with all rows is covered by the integer existence conjunct.",
+      "quantifiers": "The constant term is required for each candidate A inside a397592Source, which the main target applies to every satisfying series.",
+      "scope_and_credit": "A397592 OFFSET and EXAMPLE give the normalization. The requirement is part of the formal source definition for Hanna’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=1 the range is {0} and the right side is 2^0. The m=0 case is excluded by the source and Lean alike.",
+      "clause": "positive-rows",
+      "conclusion": "Finset.range m sums the mapped and rescaled coefficients from j=0 through j=m−1 and equates the result to the rational power 2^(m−1).",
+      "definitions": "Rescale by the rational inverse of m substitutes x/m in the coefficientwise rational image, and exponentiation takes the ordinary product power m.",
+      "dependencies": "The row uses Mathlib coefficient extraction, rational rescaling and natural exponentiation. It directly encodes FORMULA (1), without invoking identities (2)–(4).",
+      "hypotheses": "The guard 0 < m ensures the rational scaling factor has a nonzero denominator. The source predicate includes the separate constant-term condition.",
+      "nonvacuity": "Positive rows begin at m=1. The simultaneous equations are required of a series whose existence is a separate conjunct, so the definition cannot make the parity obligation vacuous.",
+      "quantifiers": "The original row index is renamed m and ranges over every positive natural number. The sum ranges over all natural degrees j strictly below m.",
+      "scope_and_credit": "This is Paul D. Hanna’s defining identity in A397592 NAME and FORMULA (1). It uses the right-side base two for this entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 this is the constant coefficient. The last degree included is m−1, and j=m is outside the truncated sum.",
+      "clause": "ordinary-coefficients",
+      "conclusion": "The Lean summand is the ordinary coefficient [x^j] of the m-th power of the rationally rescaled series.",
+      "definitions": "PowerSeries.coeff j means the ordinary coefficient of x^j, and the mapped series lies in PowerSeries Rat for rescaling and taking the m-th product power.",
+      "dependencies": "The match follows from the Mathlib coefficient, rescale, map and power operations on formal power series and finite summation over a natural range.",
+      "hypotheses": "The positive-row guard gives a defined rational inverse of m. The coefficient operation has no factorial normalization and requires no convergence.",
+      "nonvacuity": "Every positive row has at least one allowed degree, starting with j=0. No summand convention presupposes the conjecture.",
+      "quantifiers": "In each positive row the degree j is bound by Finset.range m. The power index is the same universally quantified m as in the row guard.",
+      "scope_and_credit": "The ordinary coefficient convention follows the source’s FORMULA (1) and worked examples. It is an interpretation of the defining equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source predicate retains the initial coefficient and the row m=1. Uniqueness concerns the full series including all degrees.",
+      "clause": "integer-existence-uniqueness",
+      "conclusion": "The first conjunct asserts existence of an integer source and equality of any two such sources as whole formal series.",
+      "definitions": "a397592Source combines constant term one with every positive row, and the Lean unique-existence quantifier applies to that full predicate.",
+      "dependencies": "The conjunct uses the exact source predicate and equality on PowerSeries Int. Candidate series range over the entire type.",
+      "hypotheses": "The target assumes no specific solution, integer construction or integrality theorem. A solution must satisfy the manuscript conditions over the stated integer domain.",
+      "nonvacuity": "Existence is an actual obligation. It rules out vacuous satisfaction of the parity statement through an empty class of integer sources.",
+      "quantifiers": "The unique-existence quantifier ranges over every integer formal power series with the same source predicate later used in the parity obligation.",
+      "scope_and_credit": "The frozen target and TrureTuring result make integer well-posedness explicit. Hanna’s sole COMMENTS item proposes the parity equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=2 the minus branch gives n=3, which is excluded by the index guard, while the plus branch gives n=5. The subtraction is of one from a positive power of two.",
+      "clause": "dyadic-parity",
+      "conclusion": "The target asserts a biconditional between oddness and the existence of either dyadic neighbor n = 2^k − 1 or n = 2^k + 1, with a shared exponent bound.",
+      "definitions": "Odd is tested on the integer coefficient PowerSeries.coeff n A. Both dyadic alternatives use natural-number powers, addition and subtraction on the coefficient index.",
+      "dependencies": "The assertion uses the very same a397592Source from the existence conjunct, integer Odd, and natural powers. It needs no empirical finite-range convention.",
+      "hypotheses": "The guard requires a397592Source A and n>3. The exponent bound k>1 belongs inside the existential characterization of oddness.",
+      "nonvacuity": "Existence of a suitable integer series is demanded by the first conjunct. The parity clause covers all n ≥ 4 for each such series.",
+      "quantifiers": "For every integer source A and every natural n with 3 < n, the parity clause quantifies existentially over a natural exponent k with 1 < k.",
+      "scope_and_credit": "The biconditional, n>3 and k>1 come from Paul D. Hanna’s sole COMMENTS item. The fixed TrureTuring theorem is credited separately as its formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3ff7155c465ad523b42759241979b3829ecd2ded848ff73b66f2c12e52b82c8",
+  "repository": "lean4human/L4H-20261210-121844-FB8E-hanna-oeis-a397592-dyadic-parity",
+  "reviewer_operation": "site-review-fjaUejYLu9hURWD9oC56sM02A054CZNxLYWjRsROk9g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read A397592 NAME, OFFSET, COMMENTS, FORMULA (1), and EXAMPLE against the frozen README and Target.lean. The clauses account for the integer series and its rational image, constant term, all positive rows with the ordinary coefficient convention, integer existence and uniqueness, and the full parity biconditional with both strict bounds. COMMENTS poses the parity conjecture. The manuscript and fixed archive explicitly include well-posedness as a further formal obligation.",
+  "source_digest": "e24f5cb578aa589384e27dd90ae999d0e25b0ea264925ea48c2e73063c558b95",
+  "target_id": "proposition"
+}
